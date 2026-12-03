@@ -1,0 +1,23 @@
+[PLANO]
+   1. consultar o plano de contas
+   2. identificar a conta de despesas de material de escritório
+   3. determinar a conta de caixa para pagamento à vista
+   4. registrar e validar o lançamento em partidas dobradas
+[ITERAÇÃO 1]
+[TOOL] consultar_plano_contas <- {"termo": "material de escritório"}
+[RESULTADO] consultar_plano_contas -> {"ok": true, "termo": "material de escritório", "total": 1, "contas": [{"codigo": "4.1.1", "nome": "Despesa com material de escritório", "grupo": "Despesa"}]}
+[ITERAÇÃO 2]
+[TOOL] consultar_plano_contas <- {"termo": "caixa"}
+[RESULTADO] consultar_plano_contas -> {"ok": true, "termo": "caixa", "total": 1, "contas": [{"codigo": "1.1.1", "nome": "Caixa", "grupo": "Ativo"}]}
+[ITERAÇÃO 3]
+[TOOL] validar_lancamento <- {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa"}
+[RESULTADO] validar_lancamento -> {"ok": true, "valido": true, "erros": []}
+[ITERAÇÃO 4]
+[TOOL] registrar_lancamento <- {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa"}
+[LANÇAMENTO] Compra de material de escritório à vista
+   DEBITO   4.1.1  R$ 480,00
+   CREDITO  1.1.1  R$ 480,00
+   Débitos: R$ 480,00 | Créditos: R$ 480,00
+   Justificativa: Despesa reconhecida e pagamento em caixa
+[RESULTADO] registrar_lancamento -> {"ok": true, "mensagem": "Lançamento registrado e validado.", "lancamento": {"partidas": [{"conta": "4.1.1", "tipo": "debito", "valor": "480.00"}, {"conta": "1.1.1", "tipo": "credito", "valor": "480.00"}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa", "total_debitos": "480.00", "total_creditos": "480.00"}}
+[FINAL] success=True | Lançamento registrado com sucesso.

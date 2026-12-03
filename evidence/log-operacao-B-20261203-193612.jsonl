@@ -1,0 +1,15 @@
+{"ts": "2026-12-03T19:36:13", "event": "plan", "etapas": ["consultar o plano de contas", "identificar a conta de despesas de material de escritório", "determinar a conta de caixa para pagamento à vista", "registrar e validar o lançamento em partidas dobradas"]}
+{"ts": "2026-12-03T19:36:13", "event": "iteration", "n": 1}
+{"ts": "2026-12-03T19:36:13", "event": "tool_call", "tool": "consultar_plano_contas", "args": {"termo": "material de escritório"}}
+{"ts": "2026-12-03T19:36:13", "event": "tool_result", "tool": "consultar_plano_contas", "result": {"ok": true, "termo": "material de escritório", "total": 1, "contas": [{"codigo": "4.1.1", "nome": "Despesa com material de escritório", "grupo": "Despesa"}]}}
+{"ts": "2026-12-03T19:36:13", "event": "iteration", "n": 2}
+{"ts": "2026-12-03T19:36:14", "event": "tool_call", "tool": "consultar_plano_contas", "args": {"termo": "caixa"}}
+{"ts": "2026-12-03T19:36:14", "event": "tool_result", "tool": "consultar_plano_contas", "result": {"ok": true, "termo": "caixa", "total": 1, "contas": [{"codigo": "1.1.1", "nome": "Caixa", "grupo": "Ativo"}]}}
+{"ts": "2026-12-03T19:36:14", "event": "iteration", "n": 3}
+{"ts": "2026-12-03T19:36:20", "event": "tool_call", "tool": "validar_lancamento", "args": {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa"}}
+{"ts": "2026-12-03T19:36:20", "event": "tool_result", "tool": "validar_lancamento", "result": {"ok": true, "valido": true, "erros": []}}
+{"ts": "2026-12-03T19:36:20", "event": "iteration", "n": 4}
+{"ts": "2026-12-03T19:36:30", "event": "tool_call", "tool": "registrar_lancamento", "args": {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa"}}
+{"ts": "2026-12-03T19:36:30", "event": "entry", "entry": {"partidas": [{"conta": "4.1.1", "tipo": "debito", "valor": "480.00"}, {"conta": "1.1.1", "tipo": "credito", "valor": "480.00"}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa", "total_debitos": "480.00", "total_creditos": "480.00"}}
+{"ts": "2026-12-03T19:36:30", "event": "tool_result", "tool": "registrar_lancamento", "result": {"ok": true, "mensagem": "Lançamento registrado e validado.", "lancamento": {"partidas": [{"conta": "4.1.1", "tipo": "debito", "valor": "480.00"}, {"conta": "1.1.1", "tipo": "credito", "valor": "480.00"}], "historico": "Compra de material de escritório à vista", "justificativa": "Despesa reconhecida e pagamento em caixa", "total_debitos": "480.00", "total_creditos": "480.00"}}}
+{"ts": "2026-12-03T19:36:30", "event": "final", "success": true, "message": "Lançamento registrado com sucesso.", "errors": []}
