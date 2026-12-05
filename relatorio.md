@@ -8,7 +8,7 @@
 | Campo | Valor |
 |---|---|
 | Nome | Cipriano |
-| E-mail de inscrição | *(preencher com o e-mail usado na inscrição)* |
+| E-mail de inscrição | ciprianocommerce@gmail.com |
 | Repositório | https://github.com/CIpriano2025/accounting-agent |
 | Tag entregue | `v0.4` |
 
