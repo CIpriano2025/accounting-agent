@@ -1,6 +1,4 @@
-﻿
-
-########## OPERA├ç├âO A ##########
+﻿########## OPERAÇÃO ##########
 [PLANO]
    1. consultar o plano de contas
    2. identificar a conta de despesas de aluguel
@@ -36,13 +34,12 @@ Lan├ºamento:
   Justificativa: Despesa de aluguel debitada e sa├¡da de caixa banc├íria creditada
   D├®bitos R$ 2.500,00 = Cr├®ditos R$ 2.500,00
 ============================================================
-
-
-########## OPERA├ç├âO B ##########
+exit=0
+########## OPERAÇÃO ##########
 [PLANO]
    1. consultar o plano de contas
-   2. identificar a conta de despesas de material de escrit├│rio e a conta de caixa
-   3. lan├ºar o d├®bito na conta de despesas e o cr├®dito na conta de caixa
+   2. identificar a conta de despesas de material de escrit├│rio
+   3. identificar a conta de caixa
    4. registrar e validar o lan├ºamento em partidas dobradas
 [ITERA├ç├âO 1]
 [TOOL] consultar_plano_contas <- {"termo": "material de escrit├│rio"}
@@ -51,16 +48,16 @@ Lan├ºamento:
 [TOOL] consultar_plano_contas <- {"termo": "caixa"}
 [RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "1.1.1", "nome": "Caixa", "grupo": "Ativo"}]}
 [ITERA├ç├âO 3]
-[TOOL] validar_lancamento <- {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escrit├│rio ├á vista, pagamento em dinheiro.", "justificativa": "Despesa de material de escrit├│rio debitada e caixa creditada conforme plano de contas."}
+[TOOL] validar_lancamento <- {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escrit├│rio ├á vista", "justificativa": "Despesa de material de escrit├│rio debitada e caixa creditada"}
 [RESULTADO] validar_lancamento -> {"ok": true, "valido": true, "erros": []}
 [ITERA├ç├âO 4]
-[TOOL] registrar_lancamento <- {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escrit├│rio ├á vista, pagamento em dinheiro.", "justificativa": "Despesa de material de escrit├│rio debitada e caixa creditada conforme plano de contas."}
-[LAN├çAMENTO] Compra de material de escrit├│rio ├á vista, pagamento em dinheiro.
+[TOOL] registrar_lancamento <- {"creditos": [{"conta": "1.1.1", "valor": 480}], "debitos": [{"conta": "4.1.1", "valor": 480}], "historico": "Compra de material de escrit├│rio ├á vista", "justificativa": "Despesa de material de escrit├│rio debitada e caixa creditada"}
+[LAN├çAMENTO] Compra de material de escrit├│rio ├á vista
    DEBITO   4.1.1  R$ 480,00
    CREDITO  1.1.1  R$ 480,00
    D├®bitos: R$ 480,00 | Cr├®ditos: R$ 480,00
-   Justificativa: Despesa de material de escrit├│rio debitada e caixa creditada conforme plano de contas.
-[RESULTADO] registrar_lancamento -> {"ok": true, "mensagem": "Lan├ºamento registrado e validado.", "lancamento": {"partidas": [{"conta": "4.1.1", "tipo": "debito", "valor": "480.00"}, {"conta": "1.1.1", "tipo": "credito", "valor": "480.00"}], "historico": "Compra de material de escrit├│rio ├á vista, pagamento em dinheiro.", "justificativa": "Despesa de material de escrit├│rio debitada e caixa creditada conforme plano de contas.", "total_debitos": "480.00", "total_creditos": "480.00"}}
+   Justificativa: Despesa de material de escrit├│rio debitada e caixa creditada
+[RESULTADO] registrar_lancamento -> {"ok": true, "mensagem": "Lan├ºamento registrado e validado.", "lancamento": {"partidas": [{"conta": "4.1.1", "tipo": "debito", "valor": "480.00"}, {"conta": "1.1.1", "tipo": "credito", "valor": "480.00"}], "historico": "Compra de material de escrit├│rio ├á vista", "justificativa": "Despesa de material de escrit├│rio debitada e caixa creditada", "total_debitos": "480.00", "total_creditos": "480.00"}}
 [FINAL] sucesso=True | Lan├ºamento conclu├¡do.
 
 ============================================================
@@ -70,13 +67,12 @@ Itera├º├Áes: 4
 Lan├ºamento:
   DEBITO   4.1.1  R$ 480,00
   CREDITO  1.1.1  R$ 480,00
-  Hist├│rico: Compra de material de escrit├│rio ├á vista, pagamento em dinheiro.
-  Justificativa: Despesa de material de escrit├│rio debitada e caixa creditada conforme plano de contas.
+  Hist├│rico: Compra de material de escrit├│rio ├á vista
+  Justificativa: Despesa de material de escrit├│rio debitada e caixa creditada
   D├®bitos R$ 480,00 = Cr├®ditos R$ 480,00
 ============================================================
-
-
-########## OPERA├ç├âO C ##########
+exit=0
+########## OPERAÇÃO ##########
 [PLANO]
    1. consultar o plano de contas
    2. identificar a conta de receita e a conta de cliente correspondentes
@@ -86,29 +82,33 @@ Lan├ºamento:
 [TOOL] consultar_plano_contas <- {"termo": "Banco"}
 [RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "1.1.2", "nome": "Bancos conta movimento", "grupo": "Ativo"}]}
 [ITERA├ç├âO 2]
-[TOOL] consultar_plano_contas <- {"termo": "Clientes"}
-[RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "1.1.3", "nome": "Clientes (duplicatas a receber)", "grupo": "Ativo"}]}
+[TOOL] consultar_plano_contas <- {"termo": "Receita"}
+[RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "3.1.1", "nome": "Receita de servi├ºos", "grupo": "Receita"}]}
 [ITERA├ç├âO 3]
-[TOOL] validar_lancamento <- {"creditos": [{"conta": "1.1.3", "valor": 1200}], "debitos": [{"conta": "1.1.2", "valor": 1200}], "historico": "Recebimento de duplicata de cliente no valor de R$ 1.200,00 depositado em conta banc├íria.", "justificativa": "D├®bito na conta Bancos e cr├®dito na conta Clientes (duplicatas a receber) conforme plano de contas."}
-[RESULTADO] validar_lancamento -> {"ok": true, "valido": true, "erros": []}
+[TOOL] consultar_plano_contas <- {"termo": "Cliente"}
+[RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "1.1.3", "nome": "Clientes (duplicatas a receber)", "grupo": "Ativo"}]}
 [ITERA├ç├âO 4]
-[TOOL] registrar_lancamento <- {"creditos": [{"conta": "1.1.3", "valor": 1200}], "debitos": [{"conta": "1.1.2", "valor": 1200}], "historico": "Recebimento de duplicata de cliente no valor de R$ 1.200,00 depositado em conta banc├íria.", "justificativa": "D├®bito na conta Bancos e cr├®dito na conta Clientes (duplicatas a receber) conforme plano de contas."}
-[LAN├çAMENTO] Recebimento de duplicata de cliente no valor de R$ 1.200,00 depositado em conta banc├íria.
+[TOOL] validar_lancamento <- {"creditos": [{"conta": "1.1.3", "valor": 1200}], "debitos": [{"conta": "1.1.2", "valor": 1200}], "historico": "Recebimento de duplicata de cliente, dep├│sito banc├írio", "justificativa": "D├®bito na conta banc├íria por aumento de caixa e cr├®dito na conta de clientes para baixa da duplicata"}
+[RESULTADO] validar_lancamento -> {"ok": true, "valido": true, "erros": []}
+[ITERA├ç├âO 5]
+[TOOL] registrar_lancamento <- {"creditos": [{"conta": "1.1.3", "valor": 1200}], "debitos": [{"conta": "1.1.2", "valor": 1200}], "historico": "Recebimento de duplicata de cliente, dep├│sito banc├írio", "justificativa": "D├®bito na conta banc├íria por aumento de caixa e cr├®dito na conta de clientes para baixa da duplicata"}
+[LAN├çAMENTO] Recebimento de duplicata de cliente, dep├│sito banc├írio
    DEBITO   1.1.2  R$ 1.200,00
    CREDITO  1.1.3  R$ 1.200,00
    D├®bitos: R$ 1.200,00 | Cr├®ditos: R$ 1.200,00
-   Justificativa: D├®bito na conta Bancos e cr├®dito na conta Clientes (duplicatas a receber) conforme plano de contas.
-[RESULTADO] registrar_lancamento -> {"ok": true, "mensagem": "Lan├ºamento registrado e validado.", "lancamento": {"partidas": [{"conta": "1.1.2", "tipo": "debito", "valor": "1200.00"}, {"conta": "1.1.3", "tipo": "credito", "valor": "1200.00"}], "historico": "Recebimento de duplicata de cliente no valor de R$ 1.200,00 depositado em conta banc├íria.", "justificativa": "D├®bito na conta Bancos e cr├®dito na conta Clientes (duplicatas a receber) conforme plano de contas.", "total_debitos": "1200.00", "total_creditos": "1200.00"}}
+   Justificativa: D├®bito na conta banc├íria por aumento de caixa e cr├®dito na conta de clientes para baixa da duplicata
+[RESULTADO] registrar_lancamento -> {"ok": true, "mensagem": "Lan├ºamento registrado e validado.", "lancamento": {"partidas": [{"conta": "1.1.2", "tipo": "debito", "valor": "1200.00"}, {"conta": "1.1.3", "tipo": "credito", "valor": "1200.00"}], "historico": "Recebimento de duplicata de cliente, dep├│sito banc├írio", "justificativa": "D├®bito na conta banc├íria por aumento de caixa e cr├®dito na conta de clientes para baixa da duplicata", "total_debitos": "1200.00", "total_creditos": "1200.00"}}
 [FINAL] sucesso=True | Lan├ºamento conclu├¡do.
 
 ============================================================
 RESULTADO: SUCESSO
 Opera├º├úo: Recebimento de R$ 1.200,00 de um cliente, referente a uma duplicata, depositado na conta banc├íria.
-Itera├º├Áes: 4
+Itera├º├Áes: 5
 Lan├ºamento:
   DEBITO   1.1.2  R$ 1.200,00
   CREDITO  1.1.3  R$ 1.200,00
-  Hist├│rico: Recebimento de duplicata de cliente no valor de R$ 1.200,00 depositado em conta banc├íria.
-  Justificativa: D├®bito na conta Bancos e cr├®dito na conta Clientes (duplicatas a receber) conforme plano de contas.
+  Hist├│rico: Recebimento de duplicata de cliente, dep├│sito banc├írio
+  Justificativa: D├®bito na conta banc├íria por aumento de caixa e cr├®dito na conta de clientes para baixa da duplicata
   D├®bitos R$ 1.200,00 = Cr├®ditos R$ 1.200,00
 ============================================================
+exit=0

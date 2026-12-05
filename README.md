@@ -25,16 +25,8 @@ Edite o `.env` e preencha `GROQ_API_KEY`. Para trocar de provedor, mude
 
 ## Executar
 
-Operação única:
-
 ```powershell
 .\.venv\Scripts\python.exe agente.py "Pagamento do aluguel do escritório referente a novembro de 2026, no valor de R$ 2.500,00, por transferência bancária."
-```
-
-As três operações do desafio:
-
-```powershell
-.\.venv\Scripts\python.exe agente.py --demo
 ```
 
 Cada execução grava `logs/*.log` (legível) e `logs/*.jsonl` (auditável).

@@ -6,7 +6,6 @@ lançamento. Usa LangChain como framework base e um LLM real.
 
 Execução:
     python agente.py "operação em texto livre"
-    python agente.py --demo
 """
 
 from __future__ import annotations
@@ -33,7 +32,7 @@ CHART_PATH = BASE_DIR / "plano_contas.json"
 LOG_DIR = BASE_DIR / "logs"
 load_dotenv(BASE_DIR / ".env")
 
-MAX_ITERATIONS = int(os.getenv("MAX_ITERATIONS", "8"))
+MAX_ITERATIONS = 8
 MAX_REGISTRATION_ATTEMPTS = 3
 
 PROVIDERS = {
@@ -498,13 +497,6 @@ def executar(operacao: str, max_iteracoes: int = MAX_ITERATIONS, rotulo: str = "
 # CLI
 # ---------------------------------------------------------------------------
 
-DEMO = {
-    "A": "Pagamento do aluguel do escritório referente a novembro de 2026, no valor de R$ 2.500,00, por transferência bancária.",
-    "B": "Compra de material de escritório à vista, no valor de R$ 480,00, paga em dinheiro.",
-    "C": "Recebimento de R$ 1.200,00 de um cliente, referente a uma duplicata, depositado na conta bancária.",
-}
-
-
 def resumo(resultado: dict) -> None:
     print("\n" + "=" * 60)
     print(f"RESULTADO: {'SUCESSO' if resultado['sucesso'] else 'FALHA'}")
@@ -528,22 +520,13 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
 
     parser = argparse.ArgumentParser(description="AccountingAgent 0.4")
-    parser.add_argument("operacao", nargs="*", help="Operação contábil em texto livre.")
-    parser.add_argument("--demo", action="store_true", help="Executa as operações A, B e C.")
-    parser.add_argument("--max-iterations", type=int, default=MAX_ITERATIONS)
+    parser.add_argument("operacao", nargs="+", help="Operação contábil em texto livre.")
     args = parser.parse_args()
 
-    if not args.demo and not args.operacao:
-        parser.error("Informe a operação ou use --demo.")
-
-    operacoes = DEMO if args.demo else {"unica": " ".join(args.operacao)}
-    resultados = []
-    for rotulo, operacao in operacoes.items():
-        print(f"\n\n########## OPERAÇÃO {rotulo} ##########")
-        resultado = executar(operacao, args.max_iterations, rotulo=f"operacao-{rotulo}")
-        resultados.append(resultado)
-        resumo(resultado)
-    return 0 if all(r["sucesso"] for r in resultados) else 1
+    operacao = " ".join(args.operacao)
+    resultado = executar(operacao, MAX_ITERATIONS, rotulo="operacao")
+    resumo(resultado)
+    return 0 if resultado["sucesso"] else 1
 
 
 if __name__ == "__main__":

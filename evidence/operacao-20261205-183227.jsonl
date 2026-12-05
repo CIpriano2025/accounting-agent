@@ -1,0 +1,15 @@
+{"ts": "2026-12-05T18:32:29", "evento": "plano", "etapas": ["consultar o plano de contas", "identificar a conta de despesas de aluguel", "identificar a conta bancária de origem", "registrar e validar o lançamento em partidas dobradas"]}
+{"ts": "2026-12-05T18:32:29", "evento": "iteracao", "n": 1}
+{"ts": "2026-12-05T18:32:31", "evento": "tool", "nome": "consultar_plano_contas", "args": {"termo": "aluguel"}}
+{"ts": "2026-12-05T18:32:31", "evento": "resultado", "nome": "consultar_plano_contas", "resultado": {"ok": true, "total": 1, "contas": [{"codigo": "4.1.2", "nome": "Despesa com aluguel", "grupo": "Despesa"}]}}
+{"ts": "2026-12-05T18:32:31", "evento": "iteracao", "n": 2}
+{"ts": "2026-12-05T18:32:31", "evento": "tool", "nome": "consultar_plano_contas", "args": {"termo": "banco"}}
+{"ts": "2026-12-05T18:32:31", "evento": "resultado", "nome": "consultar_plano_contas", "resultado": {"ok": true, "total": 1, "contas": [{"codigo": "1.1.2", "nome": "Bancos conta movimento", "grupo": "Ativo"}]}}
+{"ts": "2026-12-05T18:32:31", "evento": "iteracao", "n": 3}
+{"ts": "2026-12-05T18:32:32", "evento": "tool", "nome": "validar_lancamento", "args": {"creditos": [{"conta": "1.1.2", "valor": 2500}], "debitos": [{"conta": "4.1.2", "valor": 2500}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada"}}
+{"ts": "2026-12-05T18:32:32", "evento": "resultado", "nome": "validar_lancamento", "resultado": {"ok": true, "valido": true, "erros": []}}
+{"ts": "2026-12-05T18:32:32", "evento": "iteracao", "n": 4}
+{"ts": "2026-12-05T18:32:33", "evento": "tool", "nome": "registrar_lancamento", "args": {"creditos": [{"conta": "1.1.2", "valor": 2500}], "debitos": [{"conta": "4.1.2", "valor": 2500}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada"}}
+{"ts": "2026-12-05T18:32:33", "evento": "lancamento", "partidas": [{"conta": "4.1.2", "tipo": "debito", "valor": "2500.00"}, {"conta": "1.1.2", "tipo": "credito", "valor": "2500.00"}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada", "total_debitos": "2500.00", "total_creditos": "2500.00"}
+{"ts": "2026-12-05T18:32:33", "evento": "resultado", "nome": "registrar_lancamento", "resultado": {"ok": true, "mensagem": "Lançamento registrado e validado.", "lancamento": {"partidas": [{"conta": "4.1.2", "tipo": "debito", "valor": "2500.00"}, {"conta": "1.1.2", "tipo": "credito", "valor": "2500.00"}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada", "total_debitos": "2500.00", "total_creditos": "2500.00"}}}
+{"ts": "2026-12-05T18:32:33", "evento": "final", "sucesso": true, "mensagem": "Lançamento concluído.", "erros": []}

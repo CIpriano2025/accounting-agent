@@ -21,7 +21,7 @@
 | C (opcional) | "Recebimento de R$ 1.200,00 de um cliente, referente a uma duplicata, depositado na conta bancária." | D `1.1.2` / C `1.1.3`, R$ 1.200,00 |
 
 As três operações foram executadas com LLM real em 05/12/2026 e encerraram com
-sucesso. A saída completa está em `evidence/demo-terminal.txt`; os logs, em
+sucesso. A saída completa está em `evidence/execucao.txt`; os logs, em
 `evidence/operacao-*.log` e `.jsonl`.
 
 ## 3. O plano do agente
@@ -75,8 +75,7 @@ ferramenta. O prompt não contém a lista de contas.
      encerra.
 4. **Encerramento:** lançamento registrado e aprovado pelo validador
    determinístico. O loop para imediatamente após o registro válido.
-5. **Limite:** `MAX_ITERATIONS=8`, configurável no `.env` ou por
-   `--max-iterations`.
+5. **Limite:** `MAX_ITERATIONS=8`, definido no código.
 6. Ao final, `validar_lancamento()` roda de novo como trava independente do
    LLM.
 
@@ -127,7 +126,7 @@ Saída: `Débitos: R$ 2.500,00 | Créditos: R$ 2.500,00`, sem erros.
 
 ## 6. Evidências de execução
 
-- `evidence/demo-terminal.txt` — execução completa das operações A, B e C, com
+- `evidence/execucao.txt` — execução completa das operações A, B e C, com
   plano, chamadas de ferramentas, lançamento e resultado.
 - `evidence/operacao-A-*.log` — log legível da operação A.
 - `evidence/operacao-*.jsonl` — log estruturado com cada evento.
