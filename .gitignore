@@ -1,8 +1,5 @@
 .venv/
 __pycache__/
-*.pyc
 .pytest_cache/
 .env
-logs/*.log
-logs/*.jsonl
-src/*.egg-info/
+logs/

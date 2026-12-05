@@ -1,0 +1,23 @@
+[PLANO]
+   1. consultar o plano de contas
+   2. identificar a conta de despesas de aluguel
+   3. identificar a conta bancária de origem
+   4. registrar e validar o lançamento em partidas dobradas
+[ITERAÇÃO 1]
+[TOOL] consultar_plano_contas <- {"termo": "aluguel"}
+[RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "4.1.2", "nome": "Despesa com aluguel", "grupo": "Despesa"}]}
+[ITERAÇÃO 2]
+[TOOL] consultar_plano_contas <- {"termo": "banco"}
+[RESULTADO] consultar_plano_contas -> {"ok": true, "total": 1, "contas": [{"codigo": "1.1.2", "nome": "Bancos conta movimento", "grupo": "Ativo"}]}
+[ITERAÇÃO 3]
+[TOOL] validar_lancamento <- {"creditos": [{"conta": "1.1.2", "valor": 2500}], "debitos": [{"conta": "4.1.2", "valor": 2500}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada"}
+[RESULTADO] validar_lancamento -> {"ok": true, "valido": true, "erros": []}
+[ITERAÇÃO 4]
+[TOOL] registrar_lancamento <- {"creditos": [{"conta": "1.1.2", "valor": 2500}], "debitos": [{"conta": "4.1.2", "valor": 2500}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada"}
+[LANÇAMENTO] Pagamento do aluguel do escritório referente a novembro de 2026
+   DEBITO   4.1.2  R$ 2.500,00
+   CREDITO  1.1.2  R$ 2.500,00
+   Débitos: R$ 2.500,00 | Créditos: R$ 2.500,00
+   Justificativa: Despesa de aluguel debitada e saída de caixa bancária creditada
+[RESULTADO] registrar_lancamento -> {"ok": true, "mensagem": "Lançamento registrado e validado.", "lancamento": {"partidas": [{"conta": "4.1.2", "tipo": "debito", "valor": "2500.00"}, {"conta": "1.1.2", "tipo": "credito", "valor": "2500.00"}], "historico": "Pagamento do aluguel do escritório referente a novembro de 2026", "justificativa": "Despesa de aluguel debitada e saída de caixa bancária creditada", "total_debitos": "2500.00", "total_creditos": "2500.00"}}
+[FINAL] sucesso=True | Lançamento concluído.
